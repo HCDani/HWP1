@@ -150,8 +150,6 @@ int main() {
         display_state = 0;
         led_turnOn(2); led_turnOff(1); led_turnOff(0);
       } else if (key == '#') {
-        display_state = 0;
-        led_turnOn(2); led_turnOff(1); led_turnOff(0);
         if (display_state == 1) {
           t_low = atoi(typedvalue);
           eeprom_write_byte((uint8_t*)0, t_low);
@@ -159,6 +157,8 @@ int main() {
           t_high = atoi(typedvalue);
           eeprom_write_byte((uint8_t*)1, t_high);
         }
+        display_state = 0;
+        led_turnOn(2); led_turnOff(1); led_turnOff(0);
       }
     }
     
